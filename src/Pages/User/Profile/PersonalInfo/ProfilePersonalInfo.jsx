@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { egyptLocations } from "../../../../Data/Mockdata.js";
+import { egyptGovernorates } from "../../../../Data/locationData.js";
 import { FormField, FieldError } from "../../../../Components/Fields/FormField.jsx";
 import SelectField from "../../../../Components/Fields/SelectField.jsx";
 import InputField from "../../../../Components/Fields/InputFields.jsx";
@@ -53,18 +53,9 @@ export default function ProfilePersonalInfo({ user, updateUser }) {
         <SelectField
           label="City"
           value={form.city}
-          onChange={(city) => updateField({ city, neighborhood: "" })}
-          options={Object.keys(egyptLocations)}
+          onChange={(city) => updateField({ city })}
+          options={egyptGovernorates}
           placeholder="Select city"
-        />
-
-        <SelectField
-          label="Neighborhood"
-          value={form.neighborhood}
-          onChange={(neighborhood) => updateField({ neighborhood })}
-          options={egyptLocations[form.city] || []}
-          placeholder="Select neighborhood"
-          disabled={!form.city}
         />
       </div>
 

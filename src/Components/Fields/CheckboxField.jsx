@@ -1,15 +1,22 @@
 import { useId } from "react";
 import { FieldError } from "./FormField.jsx";
 
-export default function CheckboxField({ checked, onChange, error, className = "", children }) {
+export default function CheckboxField({
+  checked,
+  onChange,
+  error,
+  className = "",
+  labelClassName,
+  children,
+}) {
   const id = useId();
+  const labelClasses =
+    labelClassName ||
+    "flex cursor-pointer items-center gap-[8px] text-[14px] text-[#17243B]";
 
   return (
     <div className={className}>
-      <label
-        htmlFor={id}
-        className="flex cursor-pointer items-center gap-[8px] text-[14px] text-[#17243B]"
-      >
+      <label htmlFor={id} className={labelClasses}>
         <input
           id={id}
           type="checkbox"

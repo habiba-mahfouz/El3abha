@@ -1,5 +1,6 @@
 import starFilledIcon from "../assets/icons/filledstar.svg";
 import starEmptyIcon from "../assets/icons/emptystar.svg";
+import Button from "./Button.jsx";
 
 const STARS = [1, 2, 3, 4, 5];
 
@@ -30,20 +31,19 @@ export default function StarRating({
   return (
     <div className={`flex items-center ${gapClass}`}>
       {STARS.map((n) => (
-        <button
+        <Button
           key={n}
           type="button"
           aria-label={`${n} ${n > 1 ? labelSuffix : "star"}`}
           aria-pressed={n === value}
           onClick={() => onChange(allowClear && n === value ? 0 : n)}
           className="transition-transform hover:scale-110"
-        >
-          <img
+          title={<img
             src={n <= value ? starFilledIcon : starEmptyIcon}
             alt=""
             className={sizeClass}
-          />
-        </button>
+          />}
+        />
       ))}
     </div>
   );

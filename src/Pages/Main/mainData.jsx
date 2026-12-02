@@ -1,13 +1,12 @@
 import searchIcon from "../../assets/icons/search.svg";
 import calendarIcon from "../../assets/icons/blue-calendar.svg";
 import checkIcon from "../../assets/icons/circle-check.svg";
-import { AUTH_PATHS } from "../Auth/authPaths.js";
 
 export const guestHeroContent = {
   primaryAction: { label: "Explore Stadiums", to: "/stadiums" },
   subtitle:
     "Book football pitches, basketball courts and padel clubs across Egypt. Pick a time, grab your friends, and play.",
-  secondaryAction: { label: "Sign Up", to: AUTH_PATHS.signUp },
+  secondaryAction: { label: "Sign Up", to: "/signup" },
 };
 
 export const steps = [
@@ -42,7 +41,7 @@ export const audiences = [
     text: "Turn empty hours into full courts. Reach local players and manage every booking in one place.",
     cta: {
       label: "Become a Stadium Owner",
-      to: AUTH_PATHS.role,
+      to: "/role",
       state: { role: "owner" },
     },
     note: "Simple tools · Clear earnings · Local support",

@@ -1,4 +1,5 @@
 import Modal from "./Modal.jsx";
+import Button from "../Button.jsx";
 import calendarXIcon from "../../assets/icons/calendarXIcon.svg";
 import { formatShortDate, formatTimeRange } from "../../utils/bookingUtils.js";
 
@@ -58,22 +59,20 @@ export default function CancelBookingModal({
       )}
 
       <div className="mt-[20px] flex flex-col sm:flex-row-reverse gap-[12px]">
-        <button
+        <Button
           type="button"
           onClick={onConfirm}
           disabled={busy}
           className="h-[46px] sm:px-[24px] rounded-[12px] bg-[#C0353F] text-white text-[14px] font-bold border border-[#C0353F] hover:bg-white hover:text-[#C0353F] transition-colors disabled:opacity-60 disabled:cursor-wait"
-        >
-          {busy ? "Cancelling…" : "Yes, cancel booking"}
-        </button>
-        <button
+          title={busy ? "Cancelling…" : "Yes, cancel booking"}
+        />
+        <Button
           type="button"
           onClick={onKeep}
           disabled={busy}
           className="h-[46px] sm:px-[24px] rounded-[12px] border border-[#E2E8F0] text-[14px] font-bold text-[#17243B] hover:text-[#2563EB] transition-colors disabled:opacity-60"
-        >
-          Keep booking
-        </button>
+          title="Keep booking"
+        />
       </div>
     </Modal>
   );

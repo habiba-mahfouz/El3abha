@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Modal from "./Modal.jsx";
 import StatusBadge from "../StatusBadge.jsx";
+import Button from "../Button.jsx";
 import directionsIcon from "../../assets/icons/direction.svg";
 import {
   getGoogleMapsLinks,
@@ -106,28 +107,26 @@ export default function BookingDetailsModal({
           </Link>
         )}
         {!showDirections && onBookAgain && (
-          <button
+          <Button
             type="button"
             onClick={() => {
               onClose();
               onBookAgain(booking);
             }}
             className="h-[46px] flex-1 rounded-[12px] bg-[#2563EB] px-[16px] text-[14px] font-bold text-white hover:bg-[#1D4ED8] transition-colors"
-          >
-            Book again
-          </button>
+            title="Book again"
+          />
         )}
         {canCancel && onCancel && (
-          <button
+          <Button
             type="button"
             onClick={() => {
               onClose();
               onCancel(booking);
             }}
             className="h-[46px] sm:flex-1 rounded-[12px] border border-[#C0353F] bg-white px-[16px] text-[14px] font-bold text-[#C0353F] hover:bg-[#FEF2F2] transition-colors"
-          >
-            Cancel booking
-          </button>
+            title="Cancel booking"
+          />
         )}
 
       </div>

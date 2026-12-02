@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { resetPassword } from "../../../services/authService.js";
-import { AUTH_PATHS } from "../authPaths.js";
 import { MIN_PASSWORD } from "../validators.js";
 
 export default function useResetPassword() {
@@ -31,7 +30,7 @@ export default function useResetPassword() {
     setSubmitting(true);
     try {
       await resetPassword(email, code, values.password);
-      navigate(AUTH_PATHS.signIn, { replace: true });
+      navigate("/login", { replace: true });
     } catch (err) {
       setErrors({
         form:

@@ -1,3 +1,5 @@
+import Button from "./Button.jsx";
+
 export default function FilterTabs({
   items,
   activeKey,
@@ -15,7 +17,7 @@ export default function FilterTabs({
           item.count !== undefined ? `${item.label} (${item.count})` : item.label;
 
         return (
-          <button
+          <Button
             key={item.key}
             type="button"
             onClick={() => onChange(item.key)}
@@ -25,9 +27,8 @@ export default function FilterTabs({
                 ? "bg-[#EEF4FF] text-[#2563EB]"
                 : "bg-[#F1F5F9] text-[#475569] hover:text-[#2563EB]"
             }`}
-          >
-            {text}
-          </button>
+            title={text}
+          />
         );
       })}
     </div>

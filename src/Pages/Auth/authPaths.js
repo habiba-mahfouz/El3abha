@@ -1,16 +1,18 @@
-export const AUTH_PATHS = {
-  role: "/role",
-  signUp: "/signup",
-  signIn: "/login",
-  forgot: "/forgot-password",
-  otp: "/verify-otp",
-  reset: "/reset-password",
-};
-
-export const HOME_BY_ROLE = {
-  user: "/user/home",
-  owner: "/owner/home",
-  admin: "/admin/home",
+ export const HOME_BY_ROLE = {
+  user: "/user",
+  owner: "/owner",
+  admin: "/admin",
 };
 
 export const homeForRole = (role) => HOME_BY_ROLE[role] ?? HOME_BY_ROLE.user;
+
+export const getRedirect = (user, pathname) => {
+  const role = user?.role;
+
+  if (role !== "admin" && role !== "owner") return null;
+
+  const home = homeForRole(role);
+  const insideHome = pathname === home || pathname.startsWith(`${home}/`);
+
+  return insideHome ? null : home;
+};

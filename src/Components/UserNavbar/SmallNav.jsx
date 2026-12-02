@@ -39,16 +39,15 @@ export default function SmallNav({
           <img className="size-[25px] object-contain" src={notificationIcon} />
         )}
 
-        <button
+        <Button
           onClick={onToggleMobile}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
-        >
-          <img
+          title={<img
             className="size-[28px] object-contain"
             src={mobileOpen ? closeIcon : menuIcon}
-          />
-        </button>
+          />}
+        />
       </div>
 
       {mobileOpen && (

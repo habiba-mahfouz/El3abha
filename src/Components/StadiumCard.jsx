@@ -2,6 +2,7 @@ import heartFilled from "../assets/icons/heart.svg";
 import heartOutline from "../assets/icons/empty_heart.svg";
 import pinIcon from "../assets/icons/pin_location.svg";
 import { useNavigate } from "react-router-dom";
+import Button from "./Button.jsx";
 
 export default function StadiumCard({
   stadium,
@@ -24,18 +25,17 @@ export default function StadiumCard({
           alt={stadium.name}
           src={stadium.image}
         />
-        <button
+        <Button
           onClick={() => onToggleFavorite(stadium.id)}
           aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
           aria-pressed={isFavorite}
           className="absolute top-[12px] right-[12px] size-[40px] bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"
-        >
-          <img
+          title={<img
             className="size-[20px] object-contain"
             alt=""
             src={isFavorite ? heartFilled : heartOutline}
-          />
-        </button>
+          />}
+        />
       </div>
 
       <div className="p-[20px] flex flex-col gap-[5px] flex-1">
@@ -61,12 +61,11 @@ export default function StadiumCard({
             <span className="text-[15px] sm:text-[16px] font-bold">EGP {stadium.price}</span>
             <span className="text-[12px] text-[#64748B] font-medium"> / hour</span>
           </p>
-          <button
+          <Button
             onClick={handleViewDetails}
             className="h-[36px] w-[120px] rounded-[10px] border-2 border-[#2563EB] text-[#2563EB] text-[13px] sm:text-[14px] font-bold hover:bg-[#2563EB] hover:text-white transition-colors"
-          >
-            View details
-          </button>
+            title="View details"
+          />
         </div>
       </div>
     </article>

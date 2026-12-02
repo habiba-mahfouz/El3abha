@@ -8,7 +8,7 @@ import ProfileDeleteAccount from "./DeleteAccount/ProfileDeleteAccount.jsx";
 import useProfileLogic from "./ProfileLogic.jsx";
 
 export default function Profile() {
-  const { user: authUser, logout, updateUser: updateAuthUser } = useAuth();
+  const { user: authUser, updateUser: updateAuthUser } = useAuth();
 
   const {
     user,
@@ -27,7 +27,7 @@ export default function Profile() {
     openCancel,
     closeCancel,
     confirmCancel,
-  } = useProfileLogic({ authUser, logout, updateAuthUser });
+  } = useProfileLogic({ authUser, updateAuthUser });
 
   return (
     <main className="w-full max-w-[1280px] mx-auto px-[16px] sm:px-[24px] lg:px-[36px] py-[24px] lg:py-[32px] grid grid-cols-1 gap-[24px] lg:grid-cols-[260px_minmax(0,1fr)] items-start">

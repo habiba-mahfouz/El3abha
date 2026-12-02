@@ -1,12 +1,21 @@
-export default function Button({ title, image, imageClass = "", onClick, others = "", ...props }) {
+export default function Button({
+  title,
+  image,
+  imageClass = "",
+  onClick,
+  others = "",
+  children,
+  className,
+  ...props
+}) {
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-[8px] ${others}`}
+      className={className ?? `flex items-center gap-[8px] ${others}`}
       {...props}
     >
       {image && <img src={image} alt="" className={imageClass} />}
-      {title}
+      {children ?? title}
     </button>
   );
 }

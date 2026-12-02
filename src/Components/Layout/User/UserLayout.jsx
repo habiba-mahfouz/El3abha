@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import Navbar from "../../Navbar/Navbar.jsx";
+import Navbar from "../../UserNavbar/Navbar.jsx";
 import Footer from "../../Footer/Footer.jsx";
 
 export default function UserLayout() {

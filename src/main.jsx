@@ -5,8 +5,10 @@ import { AlertProvider } from "./Context/Alert/AlertProvider.jsx";
 import { AuthProvider } from "./Context/Auth/AuthProvider.jsx";
 import { FavoritesProvider } from "./Context/Favorites/FavoritesProvider.jsx";
 import { BookingProvider } from "./Context/Booking/BookingProvider.jsx";
+import { OwnerDataProvider } from "./Context/Owner/OwnerData.jsx";
 import "./index.css";
 import App from "./App.jsx";
+import { ToastProvider } from "./Pages/Owner/components/ui.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -15,7 +17,11 @@ createRoot(document.getElementById("root")).render(
         <AuthProvider>
           <FavoritesProvider>
             <BookingProvider>
-              <App />
+              <OwnerDataProvider>
+                <ToastProvider>
+                  <App />
+                </ToastProvider>
+              </OwnerDataProvider>
             </BookingProvider>
           </FavoritesProvider>
         </AuthProvider>

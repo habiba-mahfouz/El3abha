@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import AuthLayout from "../AuthLayout.jsx";
-import { AUTH_PATHS } from "../authPaths.js";
 import TextField from "../TextField.jsx";
 import PasswordInput from "../../../Components/Fields/PasswordInput.jsx";
 import CheckboxField from "../../../Components/Fields/CheckboxField.jsx";
@@ -18,7 +17,7 @@ export default function SignIn() {
       error={errors.form}
       switchText="New to El3abha?"
       switchLabel="Create an account"
-      switchTo={AUTH_PATHS.role}
+      switchTo="/role"
       showAdminNote
     >
       <TextField label="Email address" type="email" value={values.email} onChange={setField("email")} autoComplete="email" error={errors.email} />
@@ -28,7 +27,7 @@ export default function SignIn() {
         <CheckboxField checked={values.remember} onChange={setField("remember")}>
           Remember me
         </CheckboxField>
-        <Link to={AUTH_PATHS.forgot} className="text-[14px] text-[#2563EB] underline">
+        <Link to="/forgot-password" className="text-[14px] text-[#2563EB] underline">
           Forgot password?
         </Link>
       </div>

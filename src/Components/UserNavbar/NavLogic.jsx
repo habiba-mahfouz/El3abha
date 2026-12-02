@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/Auth/AuthContext.js";
+import useSignOut from "../../Hooks/useSignOut.jsx";
 
 export default function useNavLogic() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
+  const signOut = useSignOut();
 
   const menuRef = useRef(null);
   const headerRef = useRef(null);
@@ -49,8 +51,7 @@ export default function useNavLogic() {
 
   function handleSignOut() {
     closeAllMenus();
-    logout();
-    navigate("/");
+    signOut();
   }
 
 

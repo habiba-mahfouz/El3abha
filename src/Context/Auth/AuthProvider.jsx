@@ -3,6 +3,7 @@ import { AuthContext } from "./AuthContext.js";
 import { mockUsers } from "../../Data/Mockdata.js";
 
 export function AuthProvider({ children }) {
+  const [logoutPending, setLogoutPending] = useState(false);
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem("el3abha-user");
@@ -22,23 +23,27 @@ export function AuthProvider({ children }) {
       throw new Error("INVALID_CREDENTIALS");
     }
     const signedInUser = { ...found };
+    setLogoutPending(false);
     setUser(signedInUser);
     localStorage.setItem("el3abha-user", JSON.stringify(signedInUser));
     return found;
   }, []);
 
   const register = useCallback((newUser) => {
+    setLogoutPending(false);
     setUser({ ...newUser });
     localStorage.setItem("el3abha-user", JSON.stringify(newUser));
     return newUser;
   }, []);
 
   const logout = useCallback(() => {
+    setLogoutPending(true);
     setUser(null);
     localStorage.removeItem("el3abha-user");
   }, []);
 
   const updateUser = useCallback((updatedUser) => {
+    setLogoutPending(false);
     setUser(updatedUser ? { ...updatedUser } : null);
     if (updatedUser) {
       localStorage.setItem("el3abha-user", JSON.stringify(updatedUser));
@@ -47,9 +52,19 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const clearLogoutPending = useCallback(() => setLogoutPending(false), []);
+
   const value = useMemo(
-    () => ({ user, login, register, logout, updateUser }),
-    [user, login, register, logout, updateUser]
+    () => ({
+      user,
+      login,
+      register,
+      logout,
+      updateUser,
+      logoutPending,
+      clearLogoutPending,
+    }),
+    [user, login, register, logout, updateUser, logoutPending, clearLogoutPending]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

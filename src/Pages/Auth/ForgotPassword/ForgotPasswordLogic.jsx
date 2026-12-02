@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { sendOtp } from "../../../services/authService.js";
-import { AUTH_PATHS } from "../authPaths.js";
 import { isEmail } from "../validators.js";
 
 export default function useForgotPassword() {
@@ -23,7 +22,7 @@ export default function useForgotPassword() {
     setSubmitting(true);
     try {
       await sendOtp(email);
-      navigate(AUTH_PATHS.otp, { state: { email: email.trim() } });
+      navigate("/verify-otp", { state: { email: email.trim() } });
     } catch (err) {
       setError(
         err.message === "NO_ACCOUNT"

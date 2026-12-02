@@ -2,6 +2,7 @@ import { useRef } from "react";
 import signOut from "../../../assets/icons/sign out.png";
 import cameraIcon from "../../../assets/icons/Camera.svg";
 import UserAvatar from "../../../Components/UserAvatar.jsx";
+import Button from "../../../Components/Button.jsx";
 
 const signOutIcon = (
   <img className="size-[20px] object-contain" alt="" src={signOut} />
@@ -23,7 +24,7 @@ function Avatar({ user, onPickFile, size = "large" }) {
         }
       />
 
-      <button
+      <Button
         onClick={() => inputRef.current?.click()}
         aria-label="Change profile photo"
         className={`absolute bg-white border border-[#E2E8F0] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity ${
@@ -31,12 +32,11 @@ function Avatar({ user, onPickFile, size = "large" }) {
             ? "size-[38px] -bottom-[2px] -right-[2px]"
             : "size-[28px] sm:size-[32px] -bottom-[2px] -right-[2px]"
         }`}
-      >
-        <img
+        title={<img
           src={cameraIcon}
           className={`${big ? "size-[18px]" : "size-[14px]"} object-contain`}
-        />
-      </button>
+        />}
+      />
 
       <input
         ref={inputRef}
@@ -54,7 +54,7 @@ function Avatar({ user, onPickFile, size = "large" }) {
 
 function SidebarItem({ icon, label, active, danger, onClick }) {
   return (
-    <button
+    <Button
       onClick={onClick}
       aria-current={active ? "true" : undefined}
       className={`w-full flex items-center gap-[2px] py-[12px] text-[16px] text-left font-bold transition-colors ${
@@ -64,16 +64,19 @@ function SidebarItem({ icon, label, active, danger, onClick }) {
             ? "text-[#C0353F] hover:opacity-80"
             : "text-[#17243B] hover:text-[#2563EB]"
       }`}
-    >
-      {icon}
-      {label}
-    </button>
+      title={
+        <>
+          {icon}
+          {label}
+        </>
+      }
+    />
   );
 }
 
 function Pill({ icon, label, active, danger, onClick }) {
   return (
-    <button
+    <Button
       onClick={onClick}
       aria-current={active ? "true" : undefined}
       className={`shrink-0 flex items-center gap-[8px] h-[44px] px-[18px] rounded-full text-[15px] font-bold whitespace-nowrap transition-colors ${
@@ -83,10 +86,13 @@ function Pill({ icon, label, active, danger, onClick }) {
             ? "text-[#C0353F] hover:opacity-80"
             : "text-[#17243B] hover:text-[#2563EB]"
       }`}
-    >
-      {icon}
-      {label}
-    </button>
+      title={
+        <>
+          {icon}
+          {label}
+        </>
+      }
+    />
   );
 }
 

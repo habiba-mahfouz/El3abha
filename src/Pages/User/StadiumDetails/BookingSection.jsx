@@ -39,7 +39,7 @@ export default function BookingSection({ price, date, onDateChange, slots, hour,
             {slots.map((h) => {
               const selected = h === hour;
               return (
-                <button
+                <Button
                   key={h}
                   type="button"
                   onClick={() => onPickHour(h)}
@@ -49,16 +49,19 @@ export default function BookingSection({ price, date, onDateChange, slots, hour,
                       ? "bg-[#2563EB] text-white"
                       : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]"
                   }`}
-                >
-                  {formatHour(h)}
-                  {selected && (
-                    <img
-                      src={checkIcon}
-                      alt=""
-                      className="size-[14px] brightness-0 invert"
-                    />
-                  )}
-                </button>
+                  title={
+                    <>
+                      {formatHour(h)}
+                      {selected && (
+                        <img
+                          src={checkIcon}
+                          alt=""
+                          className="size-[14px] brightness-0 invert"
+                        />
+                      )}
+                    </>
+                  }
+                />
               );
             })}
           </div>

@@ -1,5 +1,4 @@
 import AuthLayout from "../AuthLayout.jsx";
-import { AUTH_PATHS } from "../authPaths.js";
 import RoleOption from "./RoleOption.jsx";
 import useChooseRole from "./ChooseRoleLogic.jsx";
 
@@ -17,7 +16,7 @@ export default function ChooseRole() {
       onSubmit={handleSubmit}
       switchText="Already have an account?"
       switchLabel="Sign in"
-      switchTo={AUTH_PATHS.signIn}
+      switchTo="/login"
       showAdminNote
     >
       <div role="radiogroup" aria-label="Role" className="flex flex-col gap-[16px]">

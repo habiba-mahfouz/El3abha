@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { AlertContext } from "./AlertContext.js";
+import Button from "../../Components/Button.jsx";
 import closeIcon from "../../assets/icons/close.png";
 import checkIcon from "../../assets/icons/check.svg";
 
@@ -59,14 +60,13 @@ export function AlertProvider({ children }) {
                 )}
                 <span className="break-words">{item.message}</span>
               </div>
-              <button
+              <Button
                 type="button"
                 onClick={() => dismissAlert(item.id)}
                 aria-label="Close notification"
                 className="shrink-0 opacity-70 hover:opacity-100 transition-opacity"
-              >
-                <img src={closeIcon} alt="" className="size-[12px]" />
-              </button>
+                title={<img src={closeIcon} alt="" className="size-[12px]" />}
+              />
             </div>
           ))}
         </div>

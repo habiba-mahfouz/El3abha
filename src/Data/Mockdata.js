@@ -2,21 +2,6 @@ const booking = (id, stadium, sport, code, date, start, end, price, status) => (
   id, stadium, sport, code, date, start, end, price, status,
 });
 
-export const egyptLocations = {
-  Cairo: ["Nasr City", "Maadi", "Heliopolis", "New Cairo", "Shubra", "Zamalek", "El Rehab", "Mokattam"],
-  Giza: ["Dokki", "Mohandessin", "6th of October", "Sheikh Zayed", "Haram", "Agouza", "Faisal"],
-  Alexandria: ["Smouha", "Sidi Gaber", "Miami", "San Stefano", "Montaza", "Agami", "Borg El Arab"],
-  Qalyubia: ["Banha", "Shubra El Kheima", "Qalyub", "Khanka", "Obour"],
-  Dakahlia: ["Mansoura", "Talkha", "Mit Ghamr", "Belqas"],
-  Sharqia: ["Zagazig", "10th of Ramadan", "Belbeis", "Minya El Qamh"],
-  Gharbia: ["Tanta", "El Mahalla El Kubra", "Kafr El Zayat", "Zefta"],
-  "Port Said": ["Port Fouad", "El Sharq", "El Arab", "El Zohour"],
-  Ismailia: ["Ismailia City", "Fayed", "Qantara"],
-  Suez: ["Suez City", "Ain Sokhna", "Arbaeen"],
-  "Red Sea": ["Hurghada", "El Gouna", "Safaga", "Marsa Alam"],
-  "South Sinai": ["Sharm El Sheikh", "Dahab", "Nuweiba"],
-};
-
 export const mockUsers = [
   {
     id: 1,
@@ -24,7 +9,6 @@ export const mockUsers = [
     email: "omar.hassan@example.com",
     phone: "0100 234 5678",
     city: "Cairo",
-    neighborhood: "Nasr City",
     memberSince: "June 2026",
     photo: null,
     role: "user",
@@ -50,7 +34,6 @@ export const mockUsers = [
     email: "sara.ahmed@example.com",
     phone: "0111 456 7890",
     city: "Giza",
-    neighborhood: "Dokki",
     memberSince: "November 2026",
     photo: null,
     role: "user",
@@ -63,7 +46,6 @@ export const mockUsers = [
     email: "karim.mostafa@example.com",
     phone: "0122 345 6789",
     city: "Alexandria",
-    neighborhood: "Smouha",
     memberSince: "September 2026",
     photo: null,
     role: "user",
@@ -80,7 +62,6 @@ export const mockUsers = [
     email: "nour.adel@example.com",
     phone: "0155 678 9012",
     city: "Giza",
-    neighborhood: "Sheikh Zayed",
     memberSince: "July 2026",
     photo: null,
     role: "user",
@@ -98,7 +79,6 @@ export const mockUsers = [
     email: "youssef@example.com",
     phone: "0106 789 0123",
     city: "Qalyubia",
-    neighborhood: "Obour",
     memberSince: "August 2026",
     photo: null,
     role: "user",
@@ -117,7 +97,6 @@ export const mockUsers = [
     email: "owner@example.com",
     phone: "0102 111 2233",
     city: "Cairo",
-    neighborhood: "New Cairo",
     memberSince: "May 2026",
     photo: null,
     role: "owner",
@@ -130,7 +109,6 @@ export const mockUsers = [
     email: "admin@example.com",
     phone: "0100 000 0000",
     city: "Cairo",
-    neighborhood: "Nasr City",
     memberSince: "January 2026",
     photo: null,
     role: "admin",

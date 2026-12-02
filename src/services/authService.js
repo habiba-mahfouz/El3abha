@@ -17,7 +17,6 @@ export async function registerUser({ name, email, phone, password, role = "user"
     email: email.trim(),
     phone: phone.trim(),
     city: "",
-    neighborhood: "",
     memberSince: new Date().toLocaleDateString("en-US", {
       month: "long",
       year: "numeric",

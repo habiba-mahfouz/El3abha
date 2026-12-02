@@ -7,15 +7,7 @@ import logo from "../../assets/icons/logo.png";
 import notificationIcon from "../../assets/icons/notifications.svg";
 import signOutIcon from "../../assets/icons/sign out.png";
 
-export default function LargeNav({
-  pages,
-  user,
-  menuOpen,
-  menuRef,
-  onToggleMenu,
-  onGoTo,
-  onSignOut,
-}) {
+export default function LargeNav({ pages, user, menuOpen, menuRef, onToggleMenu, onGoTo, onSignOut }) {
   const linkClass = ({ isActive }) =>
     isActive
       ? "text-[#2563EB] transition-colors"
@@ -50,18 +42,17 @@ export default function LargeNav({
               src={notificationIcon}
             />
 
-            <button
+            <Button
               onClick={onToggleMenu}
               aria-expanded={menuOpen}
               className="rounded-full hover:opacity-90 transition-opacity"
-            >
-              <UserAvatar
+              title={<UserAvatar
                 name={user.name}
                 photo={user.photo}
                 sizeClass="size-[40px] text-[12px]"
                 bgClass="bg-[#d2e2fd]"
-              />
-            </button>
+              />}
+            />
 
             {menuOpen && (
               <div className="absolute right-0 top-[52px] w-[300px] bg-white rounded-[16px] border border-[#E2E8F0] shadow-lg p-[20px]">

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { sendOtp, verifyOtp } from "../../../services/authService.js";
 import useCountdown from "../../../Hooks/useCountdown.jsx";
-import { AUTH_PATHS } from "../authPaths.js";
 import { OTP_LENGTH } from "./otpConstants.js";
 
 const EMPTY = () => Array(OTP_LENGTH).fill("");
@@ -30,7 +29,7 @@ export default function useVerifyOtp() {
     setSubmitting(true);
     try {
       await verifyOtp(email, code);
-      navigate(AUTH_PATHS.reset, { state: { email, code } });
+      navigate("/reset-password", { state: { email, code } });
     } catch (err) {
       setError(
         err.message === "INVALID_OTP"

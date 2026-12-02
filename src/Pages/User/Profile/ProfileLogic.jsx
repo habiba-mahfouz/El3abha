@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useBookings } from "../../../Context/Booking/BookingContext.js";
 import { useAlert } from "../../../Context/Alert/AlertContext.js";
 import useCancelBooking from "../../../Hooks/useCancelBooking.jsx";
+import useSignOut from "../../../Hooks/useSignOut.jsx";
 import {
   copyUser,
   deleteAccount,
@@ -24,8 +25,9 @@ function readFileAsDataUrl(file) {
   });
 }
 
-export default function useProfileLogic({ authUser, logout, updateAuthUser }) {
+export default function useProfileLogic({ authUser, updateAuthUser }) {
   const navigate = useNavigate();
+  const signOut = useSignOut();
   const { bookings } = useBookings();
   const { showAlert } = useAlert();
   const cancel = useCancelBooking();
@@ -60,9 +62,8 @@ export default function useProfileLogic({ authUser, logout, updateAuthUser }) {
   }
 
   function handleSignOut() {
-    logout();
     showAlert("Signed out successfully.", "info");
-    navigate("/");
+    signOut();
   }
 
   async function handlePickPhoto(file) {
@@ -79,9 +80,8 @@ export default function useProfileLogic({ authUser, logout, updateAuthUser }) {
 
   async function handleDeleteAccount(password) {
     await deleteAccount(user.id, password);
-    logout();
     showAlert("Account deleted.", "info");
-    navigate("/");
+    signOut();
   }
 
   return {

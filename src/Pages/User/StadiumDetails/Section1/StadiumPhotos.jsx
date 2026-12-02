@@ -68,7 +68,7 @@ export default function StadiumPhotos({ name, images, isFavorite, onToggleFavori
         />
         <div className="mt-[12px] grid grid-cols-5 gap-[12px] lg:gap-[16px]">
           {images.map((src, i) => (
-            <button
+            <Button
               key={i}
               type="button"
               onClick={() => setActivePhoto(i)}
@@ -77,13 +77,12 @@ export default function StadiumPhotos({ name, images, isFavorite, onToggleFavori
               className={`overflow-hidden rounded-[12px] ${
                 i === displayPhoto ? "ring-[3px] ring-[#2563EB]" : ""
               }`}
-            >
-              <img
+              title={<img
                 src={src}
                 alt=""
                 className="aspect-[3/2] w-full object-cover"
-              />
-            </button>
+              />}
+            />
           ))}
         </div>
       </div>

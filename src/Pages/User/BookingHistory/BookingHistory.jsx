@@ -1,4 +1,3 @@
-import SignInRequired from "../../../Components/SignInRequired.jsx";
 import Header from "../../../Components/Header.jsx";
 import StatCard from "../../../Components/StatCard.jsx";
 import GamesPlayed from "../../../Components/GamesPlayed/GamesPlayed.jsx";
@@ -8,7 +7,6 @@ import BookingHistoryLogic from "./BookingHistoryLogic.jsx";
 
 export default function BookingHistory() {
   const {
-    user,
     firstName,
     loading,
     bookings,
@@ -26,16 +24,6 @@ export default function BookingHistory() {
     confirmCancel,
   } = BookingHistoryLogic();
 
-  if (!user) {
-    return (
-      <main className="w-full bg-[#F5F7FB] px-[16px] sm:px-[24px] lg:px-[36px] py-[32px]">
-        <SignInRequired
-          title="Sign in to see your bookings"
-          message="Your upcoming and past bookings will show up here, ready when you are."
-        />
-      </main>
-    );
-  }
 
   if (loading) {
     return (

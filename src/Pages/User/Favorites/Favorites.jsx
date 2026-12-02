@@ -1,7 +1,5 @@
 import Header from "../../../Components/Header.jsx";
-import SignInRequired from "../../../Components/SignInRequired.jsx";
 import FilterTabs from "../../../Components/FilterTabs.jsx";
-import { useAuth } from "../../../Context/Auth/AuthContext.js";
 import useFavoriteStadiums from "../../../Hooks/useFavoriteStadiums.jsx";
 import FavoritesEmpty from "./FavoritesEmpty.jsx";
 import FavoritesList from "./FavoritesList.jsx";
@@ -9,7 +7,6 @@ import FavoritesList from "./FavoritesList.jsx";
 const PAGE_PADDING = "w-full px-[16px] sm:px-[24px] lg:px-[36px] py-[32px]";
 
 export default function Favorites() {
-  const { user } = useAuth();
   const {
     loading,
     hasNoFavorites,
@@ -19,17 +16,6 @@ export default function Favorites() {
     setActiveFilter,
     toggleFavorite,
   } = useFavoriteStadiums();
-
-  if (!user) {
-    return (
-      <main className={PAGE_PADDING}>
-        <SignInRequired
-          title="See your favorites"
-          message="Save the stadiums you love and book your next game in seconds."
-        />
-      </main>
-    );
-  }
 
   if (loading) {
     return (

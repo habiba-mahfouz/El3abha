@@ -9,7 +9,6 @@ function pickProfileFields(user) {
     phone: user.phone,
     email: user.email,
     city: user.city,
-    neighborhood: user.neighborhood,
   };
 }
 
@@ -26,7 +25,7 @@ export default function useProfilePersonalInfoLogic({ user, updateUser }) {
   const [errorMessage, setErrorMessage] = useState("");
 
   const hasChanges = Object.keys(form).some((key) => form[key] !== savedForm[key]);
-  const canSave = hasChanges && form.neighborhood !== "";
+  const canSave = hasChanges;
 
   const buttonState =
     saveStatus === "saving" ? "saving"

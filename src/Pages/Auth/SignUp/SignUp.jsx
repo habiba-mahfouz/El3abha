@@ -1,5 +1,4 @@
 import AuthLayout from "../AuthLayout.jsx";
-import { AUTH_PATHS } from "../authPaths.js";
 import TextField from "../TextField.jsx";
 import PasswordInput from "../../../Components/Fields/PasswordInput.jsx";
 import CheckboxField from "../../../Components/Fields/CheckboxField.jsx";
@@ -17,7 +16,7 @@ export default function SignUp() {
       error={errors.form}
       switchText="Already have an account?"
       switchLabel="Sign in"
-      switchTo={AUTH_PATHS.signIn}
+      switchTo="/login"
       showAdminNote
     >
       <TextField label="Full name" value={values.name} onChange={setField("name")} autoComplete="name" error={errors.name} />

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AUTH_PATHS } from "../authPaths.js";
 
 export default function useChooseRole() {
   const navigate = useNavigate();
@@ -8,7 +7,7 @@ export default function useChooseRole() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    navigate(AUTH_PATHS.signUp, { state: { role } });
+    navigate("/signup", { state: { role } });
   }
 
   return { role, setRole, handleSubmit };

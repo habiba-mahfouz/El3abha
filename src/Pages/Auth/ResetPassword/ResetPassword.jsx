@@ -1,13 +1,12 @@
 import { Navigate } from "react-router-dom";
 import AuthLayout from "../AuthLayout.jsx";
-import { AUTH_PATHS } from "../authPaths.js";
 import PasswordInput from "../../../Components/Fields/PasswordInput.jsx";
 import useResetPassword from "./ResetPasswordLogic.jsx";
 
 export default function ResetPassword() {
   const { email, code, values, errors, setField, submitting, handleSubmit } = useResetPassword();
 
-  if (!email || !code) return <Navigate to={AUTH_PATHS.forgot} replace />;
+  if (!email || !code) return <Navigate to="/forgot-password" replace />;
 
   return (
     <AuthLayout

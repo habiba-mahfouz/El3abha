@@ -1,10 +1,11 @@
 import StarRating from "../../../../Components/StarRating.jsx";
 import SelectField from "../../../../Components/Fields/SelectField.jsx";
+import CheckboxField from "../../../../Components/Fields/CheckboxField.jsx";
 import { toggleIn } from "./filterData.jsx";
 
 //API
 import { sportsList, facilitiesList, PRICE_MIN, PRICE_MAX, PRICE_STEP} from "../../../../Data/MockStadiums.js";
-import { egyptLocations } from "../../../../Data/Mockdata.js";
+import { egyptLocations } from "../../../../Data/locationData.js";
 
 function CheckGroup({ title, options, selected, onToggle }) {
   return (
@@ -12,18 +13,14 @@ function CheckGroup({ title, options, selected, onToggle }) {
       <h4 className="mb-[8px] text-[15px] font-bold text-[#17243B]">{title}</h4>
       <div className="flex flex-col gap-[8px]">
         {options.map((o) => (
-          <label
+          <CheckboxField
             key={o}
-            className="flex cursor-pointer items-center gap-[10px] text-[14px] text-[#17243B]"
+            checked={selected.includes(o)}
+            onChange={() => onToggle(o)}
+            labelClassName="flex cursor-pointer items-center gap-[10px] text-[14px] text-[#17243B]"
           >
-            <input
-              type="checkbox"
-              checked={selected.includes(o)}
-              onChange={() => onToggle(o)}
-              className="size-[16px] accent-[#2563EB]"
-            />
             {o}
-          </label>
+          </CheckboxField>
         ))}
       </div>
     </div>
