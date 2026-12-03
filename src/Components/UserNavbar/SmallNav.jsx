@@ -64,7 +64,7 @@ export default function SmallNav({
             <NavLink
               key={page.to}
               to={page.to}
-              end={page.to === "/"}
+              end={page.label === "Home"}
               onClick={onCloseMobile}
               className={linkClass}
             >
