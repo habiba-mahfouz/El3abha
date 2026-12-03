@@ -114,37 +114,10 @@ function getBookingStartTime(booking) {
   return new Date(year, month - 1, day, booking.start);
 }
 
-function getBookingEndTime(booking) {
-  const [year, month, day] = booking.date.split("-").map(Number);
-  return new Date(year, month - 1, day, booking.end);
-}
-
-export function isUpcomingBooking(booking, now = new Date()) {
-  const isActive = ["pending", "confirmed"].includes(booking.status);
-  return isActive && getBookingEndTime(booking) > now;
-}
-
 export function sortBookingsNewestFirst(bookings) {
   return [...bookings].sort(
     (first, second) => getBookingStartTime(second) - getBookingStartTime(first),
   );
-}
-
-export function getUpcomingBookings(bookings, now = new Date()) {
-  return bookings
-    .filter((booking) => isUpcomingBooking(booking, now))
-    .sort((first, second) => getBookingStartTime(first) - getBookingStartTime(second));
-}
-
-export function getNextGame(bookings, now = new Date()) {
-  const upcoming = getUpcomingBookings(bookings, now);
-  if (upcoming.length > 0) return upcoming[0];
-
-  const rejectedUpcoming = bookings
-    .filter((booking) => booking.status === "rejected" && getBookingStartTime(booking) > now)
-    .sort((first, second) => getBookingStartTime(first) - getBookingStartTime(second));
-
-  return rejectedUpcoming[0] ?? null;
 }
 
 export function getGamesThisMonth(bookings, now = new Date()) {
