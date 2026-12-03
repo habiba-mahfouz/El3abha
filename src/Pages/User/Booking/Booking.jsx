@@ -64,8 +64,7 @@ export default function Booking() {
               <PlayerDetails form={form} errors={errors} onFieldChange={handleFieldChange} />
               <PaymentMethod>
                 <InstaPayTransfer
-                  paymentInfo={{ instapayAddress: "cairokickoff@instapay", recipientName: stadium.name }}
-                  bookingId="Generated after confirmation"
+                  paymentInfo={{ instapayAddress: stadium.instapayAddress, recipientName: stadium.name }}
                   deposit={payment.deposit}
                   copiedKey={copiedKey}
                   onCopy={handleCopy}
