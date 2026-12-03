@@ -1,4 +1,4 @@
-import { mockStadiums } from "./MockStadiums.js";
+import { mockStadiums, getMockBookedHours } from "./MockStadiums.js";
 
 const defaults = {
   address: "South 90th Street, New Cairo · Near the sports district",
@@ -23,12 +23,16 @@ const makeBreakdown = (total) => {
 const overrides = {
 };
 
+const toInstapayAddress = (name) =>
+  `${name.toLowerCase().replace(/[^a-z0-9]/g, "")}@instapay`;
+
 export const mockStadiumDetails = Object.fromEntries(
   mockStadiums.map((s) => [
     s.id,
     {
       ...s,
       ...defaults,
+      instapayAddress: toInstapayAddress(s.name),
       images: Array(5).fill(s.image),
       ratingBreakdown: makeBreakdown(s.reviews),
       ...overrides[s.id],
@@ -47,11 +51,4 @@ export const mockReviews = [
   { id: 8, userName: "Hany Mostafa", date: "2026-08-25", rating: 5, comment: "Perfect for after-work games. Highly recommended." },
 ];
 
-export const getMockBookedHours = (stadiumId, date) => {
-  const day = Number(date.slice(-2));
-  const hours = [];
-  for (let h = 9; h < 24; h++) {
-    if ((h + Number(stadiumId) + day) % 4 === 0) hours.push(h);
-  }
-  return hours;
-};
+export { getMockBookedHours };
