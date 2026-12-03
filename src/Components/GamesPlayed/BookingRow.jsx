@@ -21,7 +21,7 @@ export default function BookingRow({
   onCancel,
   onBookAgain,
 }) {
-  const { sport, code, date, start, end, status } = booking;
+  const { sport, date, start, end, status } = booking;
   const stadiumName = booking.stadiumName ?? booking.stadium;
   const price = booking.total ?? booking.price;
   const formattedDate = formatShortDate(date);
@@ -46,7 +46,7 @@ export default function BookingRow({
             {stadiumName}
           </p>
           <p className="text-[12px] text-[#64748B]">
-            {sport} · {code}
+            {sport}
           </p>
           <p className="lg:hidden text-[12px] text-[#64748B]">
             {formattedDate} · {formattedTime} · EGP {price}
@@ -96,3 +96,4 @@ export default function BookingRow({
     </li>
   );
 }
+
