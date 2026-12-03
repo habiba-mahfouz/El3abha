@@ -34,9 +34,14 @@ export default function useBookingHistoryLogic() {
     if (routeBookingId) setDismissedRouteId(routeBookingId);
   };
 
+  const isFutureBooking = (booking) => {
+    const [year, month, day] = String(booking.date).split("-").map(Number);
+    return new Date(year, month - 1, day, booking.end ?? 24) > new Date();
+  };
+
   // الحجوزات المؤكدة، الأقرب تاريخاً الأول
   const upcoming = bookings
-    .filter((b) => UPCOMING_STATUSES.includes(b.status))
+    .filter((b) => UPCOMING_STATUSES.includes(b.status) && isFutureBooking(b))
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const completedCount = bookings.filter((b) => b.status === "completed").length;
 
