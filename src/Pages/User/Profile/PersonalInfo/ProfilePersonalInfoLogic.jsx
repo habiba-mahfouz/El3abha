@@ -5,15 +5,19 @@ import { getSaveButtonProps } from "../saveButton.jsx";
 
 function pickProfileFields(user) {
   return {
-    name: user.name,
-    phone: user.phone,
-    email: user.email,
-    city: user.city,
+    name: user?.name ?? "",
+    phone: user?.phone ?? "",
+    email: user?.email ?? "",
+    city: user?.city ?? "",
   };
 }
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isValidPhone(phone) {
+  return /^\+?[0-9\s-]{10,15}$/.test(phone);
 }
 
 export default function useProfilePersonalInfoLogic({ user, updateUser }) {
@@ -50,6 +54,11 @@ export default function useProfilePersonalInfoLogic({ user, updateUser }) {
 
     if (!trimmed.name || !trimmed.phone || !trimmed.email) {
       setErrorMessage("Full name, phone number and email can't be empty.");
+      return;
+    }
+
+    if (!isValidPhone(trimmed.phone)) {
+      setErrorMessage("Enter a valid phone number.");
       return;
     }
 
