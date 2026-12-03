@@ -42,12 +42,11 @@ export function BookingProvider({ children }) {
     };
   }, [userId]);
 
-  function addBooking({ bookingId, stadium, date, hour, total, paid }) {
+  function addBooking({ stadium, date, hour, total, paid, playerDetails, receipt }) {
     if (!userId || !stadium) return null;
 
     const newHistoryEntry = {
       id: Date.now(),
-      code: bookingId,
       stadiumId: stadium.id,
       stadiumName: stadium.name,
       sport: stadium.sport,
@@ -62,6 +61,15 @@ export function BookingProvider({ children }) {
       total,
       paid,
       status: "pending",
+      playerDetails: playerDetails
+        ? {
+            name: playerDetails.name.trim(),
+            phone: playerDetails.phone.trim(),
+            email: playerDetails.email.trim(),
+            note: playerDetails.note?.trim() || "",
+          }
+        : null,
+      receiptName: receipt?.name ?? null,
     };
 
     if (!mockBookingHistory[userId]) {
@@ -75,7 +83,6 @@ export function BookingProvider({ children }) {
         id: newHistoryEntry.id,
         stadium: stadium.name,
         sport: stadium.sport,
-        code: bookingId,
         date,
         start: hour,
         end: hour + 1,
