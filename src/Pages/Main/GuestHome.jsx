@@ -4,8 +4,8 @@ import heroImage from "../../assets/images/contact.png";
 import SignInPrompt from "../../Components/Modal/SignInPrompt.jsx";
 import FeaturedStadiums from "../../Components/FeaturedStadiums.jsx";
 import HomeHero from "../User/Home/HomeHero.jsx";
-import HowItWorks from "../User/Home/HowItWorks.jsx";
-import AudienceSection from "../User/Home/AudienceSection.jsx";
+import HowItWorks from "./HowItWorks.jsx";
+import AudienceSection from "./AudienceSection.jsx";
 import { guestHeroContent } from "./mainData.jsx";
 
 const Accent = ({ children }) => <span className="text-[#2563EB]">{children}</span>;
