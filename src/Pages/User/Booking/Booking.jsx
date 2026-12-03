@@ -60,7 +60,7 @@ export default function Booking() {
         <div className="mx-auto max-w-[1280px] px-[16px] sm:px-[24px] lg:px-[36px] py-[32px]">
           <h1 className="text-[28px] font-bold text-[#17243B]">Complete your booking</h1>
           <div className="mt-[24px] grid grid-cols-1 gap-[24px] lg:grid-cols-[1fr_380px]">
-            <div className="flex flex-col gap-[20px]">
+            <div className="order-2 flex flex-col gap-[20px] lg:order-1">
               <PlayerDetails form={form} errors={errors} onFieldChange={handleFieldChange} />
               <PaymentMethod>
                 <InstaPayTransfer
@@ -89,7 +89,7 @@ export default function Booking() {
                 others="h-[48px] justify-center rounded-[10px] bg-[#2563EB] text-white disabled:opacity-60"
               />
             </div>
-            <aside className="lg:sticky lg:top-[96px]">
+            <aside className="order-1 lg:order-2 lg:sticky lg:top-[96px] lg:self-start">
               <BookingSummary stadium={stadium} date={date} hour={hour} payment={payment} />
             </aside>
           </div>
