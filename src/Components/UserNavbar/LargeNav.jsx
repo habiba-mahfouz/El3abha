@@ -26,7 +26,7 @@ export default function LargeNav({ pages, user, menuOpen, menuRef, onToggleMenu,
           <NavLink
             key={page.to}
             to={page.to}
-            end={page.to === "/"}
+            end={page.label === "Home"}
             className={linkClass}
           >
             {page.label}
