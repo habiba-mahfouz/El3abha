@@ -1,8 +1,7 @@
 import { formatRange, formatDayWithWeekday } from "../../../utils/bookingUtils.js";
 
-export default function BookingSummary({ stadium, bookingId, date, hour, payment }) {
+export default function BookingSummary({ stadium, date, hour, payment }) {
   const summaryRows = [
-    { label: "Booking ID", value: bookingId },
     { label: "Date", value: formatDayWithWeekday(date) },
     { label: "Time", value: formatRange(hour) },
     { label: "Duration", value: "1 hour" },
