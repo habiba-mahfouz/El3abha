@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { mockFavorites } from "../../Data/Mockdata.js"; //API
+import { mockFavorites } from "../../Data/MockStadiums.js"; //API
 
 const PREVIEW_LIMIT = 4;
 
