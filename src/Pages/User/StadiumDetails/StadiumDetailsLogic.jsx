@@ -83,5 +83,6 @@ export default function useStadiumDetailsLogic() {
 
     promptMessage,
     closePrompt: () => setPromptMessage(null),
+    goToStadiums: () => navigate("/stadiums"),
   };
 }
