@@ -12,7 +12,7 @@ export const mockUsers = [
     memberSince: "June 2026",
     photo: null,
     role: "user",
-    password: "password1234", 
+    password: "1234", 
     bookings: [
       booking(1012, "Cairo Kickoff Arena", "Football", "PZ-10482", "2026-11-27", 19, 20, 350, "upcoming"),
       booking(1011, "Smash Padel Club", "Padel", "PZ-10455", "2026-11-18", 18, 19, 400, "completed"),
@@ -37,7 +37,7 @@ export const mockUsers = [
     memberSince: "November 2026",
     photo: null,
     role: "user",
-    password: "password1234",
+    password: "1234",
     bookings: [],
   },
   {
@@ -49,7 +49,7 @@ export const mockUsers = [
     memberSince: "September 2026",
     photo: null,
     role: "user",
-    password: "password1234",
+    password: "1234",
     bookings: [
       booking(2003, "Alex Corniche Pitch", "Football", "PZ-20311", "2026-12-02", 20, 21, 320, "upcoming"),
       booking(2002, "Smouha Padel Hub", "Padel", "PZ-20244", "2026-11-10", 19, 20, 380, "completed"),
@@ -65,7 +65,7 @@ export const mockUsers = [
     memberSince: "July 2026",
     photo: null,
     role: "user",
-    password: "password1234",
+    password: "1234",
     bookings: [
       booking(3004, "Zayed Sports Hub", "Tennis", "PZ-30421", "2026-11-20", 17, 18, 300, "completed"),
       booking(3003, "Zayed Sports Hub", "Tennis", "PZ-30388", "2026-11-06", 17, 18, 300, "completed"),
@@ -82,7 +82,7 @@ export const mockUsers = [
     memberSince: "August 2026",
     photo: null,
     role: "user",
-    password: "password1234",
+    password: "1234",
     bookings: [
       booking(4005, "Obour Arena", "Football", "PZ-40512", "2026-12-05", 21, 22, 280, "upcoming"),
       booking(4004, "Obour Arena", "Football", "PZ-40470", "2026-11-19", 21, 22, 280, "completed"),
@@ -100,7 +100,7 @@ export const mockUsers = [
     memberSince: "May 2026",
     photo: null,
     role: "owner",
-    password: "password1234",
+    password: "1234",
     bookings: [],
   },
   {
@@ -112,19 +112,7 @@ export const mockUsers = [
     memberSince: "January 2026",
     photo: null,
     role: "admin",
-    password: "password1234",
+    password: "1234",
     bookings: [],
   },
 ];
-
-export {
-  mockStadiums,
-  mockFavoriteIds,
-  mockFavorites,
-  isStadiumAvailable,
-  sportsList,
-  facilitiesList,
-  PRICE_MIN,
-  PRICE_MAX,
-  PRICE_STEP,
-} from "./MockStadiums.js";
