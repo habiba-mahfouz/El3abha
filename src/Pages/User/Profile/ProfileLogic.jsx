@@ -67,7 +67,11 @@ export default function useProfileLogic({ authUser, updateAuthUser }) {
   }
 
   async function handlePickPhoto(file) {
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showAlert("Please choose an image file.", "error");
+      return;
+    }
     try {
       const photoDataUrl = await readFileAsDataUrl(file);
       const updatedUser = await saveProfilePhoto(user.id, photoDataUrl);
