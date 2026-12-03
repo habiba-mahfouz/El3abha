@@ -1,6 +1,6 @@
 import { mockUsers } from "../Data/Mockdata.js";
 
-export const MOCK_OTP = "123456"; // dev only
+const MOCK_OTP = "123456"; // dev only
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
