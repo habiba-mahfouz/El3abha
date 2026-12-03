@@ -1,6 +1,7 @@
 import stadiumImage from "../assets/images/staduim.png";
 import basketballImage from "../assets/images/basketball.png";
 import padelImage from "../assets/images/padel.png";
+import { buildAvailableSlots, todayISO } from "../utils/bookingUtils.js";
 
 export const PRICE_MIN = 200;
 export const PRICE_MAX = 1000;
@@ -69,4 +70,24 @@ export const mockStadiums = [
 export const mockFavoriteIds = [1, 4, 7];
 export const mockFavorites = mockStadiums;
 
-export const isStadiumAvailable = () => true;
+export const getMockBookedHours = (stadiumId, date) => {
+  if (!date) return [];
+  const day = Number(date.slice(-2));
+  if (Number.isNaN(day)) return [];
+
+  const hours = [];
+  const isFullyBooked = (Number(stadiumId) + day) % 7 === 0;
+  for (let h = 9; h < 24; h++) {
+    if (isFullyBooked || (h + Number(stadiumId) + day) % 4 === 0) {
+      hours.push(h);
+    }
+  }
+  return hours;
+};
+
+export const isStadiumAvailable = (stadiumId, date) => {
+  if (!date) return true;
+  if (date < todayISO()) return false;
+  const bookedHours = getMockBookedHours(stadiumId, date);
+  return buildAvailableSlots(9, 24, bookedHours, date).length > 0;
+};
