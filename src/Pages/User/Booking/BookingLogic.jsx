@@ -5,7 +5,6 @@ import { useBookings } from "../../../Context/Booking/BookingContext.js";
 import { useAlert } from "../../../Context/Alert/AlertContext.js";
 import useStadiumDetails from "../../../Hooks/UseStadiumDetails.jsx";
 import { calculatePayment } from "../../../utils/bookingUtils.js";
-import { generateMockBookingId } from "../../../Data/MockBooking.js";
 
 export const MAX_RECEIPT_MB = 10;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
@@ -103,14 +102,14 @@ export default function useBookingLogic() {
 
     setSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 400));
-    const bookingId = generateMockBookingId();
     addBooking({
-      bookingId,
       stadium,
       date,
       hour,
       total: payment.total,
       paid: payment.deposit,
+      playerDetails: form,
+      receipt,
     });
     setSubmitting(false);
     setSubmitted(true);
