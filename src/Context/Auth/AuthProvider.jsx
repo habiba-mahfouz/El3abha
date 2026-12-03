@@ -29,13 +29,6 @@ export function AuthProvider({ children }) {
     return found;
   }, []);
 
-  const register = useCallback((newUser) => {
-    setLogoutPending(false);
-    setUser({ ...newUser });
-    localStorage.setItem("el3abha-user", JSON.stringify(newUser));
-    return newUser;
-  }, []);
-
   const logout = useCallback(() => {
     setLogoutPending(true);
     setUser(null);
@@ -58,13 +51,12 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       login,
-      register,
       logout,
       updateUser,
       logoutPending,
       clearLogoutPending,
     }),
-    [user, login, register, logout, updateUser, logoutPending, clearLogoutPending]
+    [user, login, logout, updateUser, logoutPending, clearLogoutPending]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
