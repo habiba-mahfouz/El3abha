@@ -1,17 +1,18 @@
 import Small from "./SmallNav.jsx";
 import Large from "./LargeNav.jsx";
 import useNavLogic from "./NavLogic.jsx";
-
-const pages = [
-  { to: "/", label: "Home" },
-  { to: "/stadiums", label: "Stadiums" },
-  { to: "/bookinghistory", label: "Bookings" },
-  { to: "/favorites", label: "Favorites" },
-  { to: "/contact_us", label: "Contact us" },
-];
+import { HOME_BY_ROLE } from "../../Pages/Auth/authPaths.js";
 
 export default function Navbar() {
   const nav = useNavLogic();
+
+  const pages = [
+    { to: nav.user ? HOME_BY_ROLE.user : "/", label: "Home" },
+    { to: "/stadiums", label: "Stadiums" },
+    { to: "/bookinghistory", label: "Bookings" },
+    { to: "/favorites", label: "Favorites" },
+    { to: "/contact_us", label: "Contact us" },
+  ];
 
   return (
     <>
