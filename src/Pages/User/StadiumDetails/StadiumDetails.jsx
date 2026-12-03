@@ -1,4 +1,5 @@
 import SignInPrompt from "../../../Components/Modal/SignInPrompt.jsx";
+import Button from "../../../Components/Button.jsx";
 import StadiumDetailsLogic from "./StadiumDetailsLogic.jsx";
 
 import StadiumHeader from "./Section1/StadiumHeader.jsx";
@@ -29,12 +30,27 @@ export default function StadiumDetails() {
     loadMoreReviews,
     promptMessage,
     closePrompt,
+    goToStadiums,
   } = StadiumDetailsLogic();
 
   if (loading) {
     return (
       <main className="w-full bg-[#F5F7FB] px-[16px] py-[80px] text-center text-[15px] text-[#64748B]">
         Loading stadium...
+      </main>
+    );
+  }
+
+  if (!stadium) {
+    return (
+      <main className="w-full bg-[#F5F7FB] px-[16px] py-[80px] text-center text-[15px] text-[#64748B]">
+        <p>Stadium not found.</p>
+        <Button
+          type="button"
+          title="Explore stadiums"
+          onClick={goToStadiums}
+          others="mx-auto mt-[16px] h-[44px] justify-center rounded-[10px] bg-[#2563EB] px-[20px] font-bold text-white hover:bg-[#1D4ED8] transition-colors"
+        />
       </main>
     );
   }
