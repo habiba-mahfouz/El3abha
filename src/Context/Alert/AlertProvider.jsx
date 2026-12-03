@@ -39,7 +39,7 @@ export function AlertProvider({ children }) {
   );
 
   return (
-    <AlertContext.Provider value={{ showAlert, dismissAlert }}>
+    <AlertContext.Provider value={{ showAlert }}>
       {children}
       {alerts.length > 0 && (
         <div
