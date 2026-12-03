@@ -6,7 +6,7 @@ import { useAuth } from "../../../Context/Auth/AuthContext.js";
 import { useFavorites } from "../../../Context/Favorites/FavoritesContext.js";
 
 import { defaultFilters, removeChip } from "./Filters/filterData.jsx";
-import { sportsList } from "../../../Data/MockStadiums.js";
+import { isStadiumAvailable, sportsList } from "../../../Data/MockStadiums.js";
 
 const PAGE_SIZE = 12;
 
@@ -30,10 +30,19 @@ export default function useStadiumsLogic() {
     return { ...defaultFilters, sports: validSport };
   }, [searchParams]);
 
+  const paramsKey = searchParams.toString();
+  const [prevParamsKey, setPrevParamsKey] = useState(paramsKey);
   const [search, setSearch] = useState(initialSearch);
   const [filters, setFilters] = useState(initialFilters);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [promptMessage, setPromptMessage] = useState(null);
+
+  if (paramsKey !== prevParamsKey) {
+    setPrevParamsKey(paramsKey);
+    setSearch(initialSearch);
+    setFilters(initialFilters);
+    setVisible(PAGE_SIZE);
+  }
 
   const { stadiums, loading } = useStadiums();
 
@@ -43,6 +52,9 @@ export default function useStadiumsLogic() {
         search.name &&
         !s.name.toLowerCase().includes(search.name.toLowerCase())
       ) {
+        return false;
+      }
+      if (search.date && !isStadiumAvailable(s.id, search.date)) {
         return false;
       }
       if (filters.city && s.city !== filters.city) return false;
@@ -62,7 +74,7 @@ export default function useStadiumsLogic() {
       }
       return true;
     });
-  }, [stadiums, search.name, filters]);
+  }, [stadiums, search.name, search.date, filters]);
 
   const updateSearch = (patch) => setSearch((s) => ({ ...s, ...patch }));
   const updateFilters = (patch) => setFilters((f) => ({ ...f, ...patch }));
