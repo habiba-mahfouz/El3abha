@@ -39,7 +39,7 @@ export default function CancelBookingModal({
           {booking.stadiumName ?? booking.stadium}
         </p>
         <p className="text-[14px] text-[#64748B]">
-          {booking.sport} · {booking.code}
+          {booking.sport}
         </p>
         <p className="text-[14px] text-[#64748B]">
           {formatShortDate(booking.date)} ·{" "}
