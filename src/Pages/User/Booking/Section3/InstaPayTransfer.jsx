@@ -1,6 +1,6 @@
 import Button from "../../../../Components/Button.jsx";
 
-export default function InstaPayTransfer({ paymentInfo, bookingId, deposit, copiedKey, onCopy }) {
+export default function InstaPayTransfer({ paymentInfo, deposit, copiedKey, onCopy }) {
   const transferRows = [
     {
       key: "address",
@@ -13,12 +13,6 @@ export default function InstaPayTransfer({ paymentInfo, bookingId, deposit, copi
       label: "Recipient name",
       value: paymentInfo.recipientName,
       copyable: false,
-    },
-    {
-      key: "ref",
-      label: "Transfer note / booking ID",
-      value: bookingId,
-      copyable: true,
     },
   ];
 
@@ -38,9 +32,6 @@ export default function InstaPayTransfer({ paymentInfo, bookingId, deposit, copi
             EGP {deposit.toFixed(2)}
           </p>
         </div>
-        <p className="text-[13px] text-[#64748B]">
-          Include booking ID in the transfer note
-        </p>
       </div>
 
       <div className="mt-[16px] flex flex-col gap-[16px]">
