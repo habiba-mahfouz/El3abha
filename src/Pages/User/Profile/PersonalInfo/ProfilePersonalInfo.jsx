@@ -39,16 +39,14 @@ export default function ProfilePersonalInfo({ user, updateUser }) {
           />
         </FormField>
 
-        <div className="sm:col-span-2">
-          <FormField label="Email address" htmlFor={emailId}>
-            <InputField
-              id={emailId}
-              value={form.email}
-              onChange={(e) => updateField({ email: e.target.value })}
-              autoComplete="email"
-            />
-          </FormField>
-        </div>
+        <FormField label="Email address" htmlFor={emailId}>
+          <InputField
+            id={emailId}
+            value={form.email}
+            onChange={(e) => updateField({ email: e.target.value })}
+            autoComplete="email"
+          />
+        </FormField>
 
         <SelectField
           label="City"
