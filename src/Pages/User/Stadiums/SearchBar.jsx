@@ -2,6 +2,7 @@ import { FormField } from "../../../Components/Fields/FormField.jsx";
 import DateField from "../../../Components/Fields/DateField.jsx";
 import InputField from "../../../Components/Fields/InputFields.jsx";
 import Header from "../../../Components/Header.jsx"
+import { todayISO } from "../../../utils/bookingUtils.js";
 
 export default function SearchBar({ search, onChange, onSubmit }) {
   return (
@@ -27,6 +28,7 @@ export default function SearchBar({ search, onChange, onSubmit }) {
         <DateField
           label="Date"
           value={search.date}
+          min={todayISO()}
           onChange={(e) => onChange({ date: e.target.value })}
         />
 
