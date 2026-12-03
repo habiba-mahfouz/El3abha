@@ -32,24 +32,19 @@ export default function BookingDetailsModal({
       variant="sheet"
       maxWidth="max-w-[540px]"
     >
-      <div className="flex items-start justify-between gap-[12px]">
-        <div>
-          <StatusBadge status={booking.status} variant="badge" />
-          <h2
-            id="booking-details-title"
-            className="mt-[10px] text-[22px] font-bold text-[#17243B]"
-          >
-            {booking.stadiumName ?? booking.stadium}
-          </h2>
-          <p className="mt-[4px] text-[14px] text-[#64748B]">
-            {booking.sport}
-            {booking.area ? ` · ${booking.area}` : ""}
-            {booking.city ? `, ${booking.city}` : ""}
-          </p>
-        </div>
-        <span className="rounded-[10px] bg-[#F1F5F9] px-[12px] py-[6px] text-[13px] font-bold text-[#17243B]">
-          {booking.code}
-        </span>
+      <div>
+        <StatusBadge status={booking.status} variant="badge" />
+        <h2
+          id="booking-details-title"
+          className="mt-[10px] text-[22px] font-bold text-[#17243B]"
+        >
+          {booking.stadiumName ?? booking.stadium}
+        </h2>
+        <p className="mt-[4px] text-[14px] text-[#64748B]">
+          {booking.sport}
+          {booking.area ? ` · ${booking.area}` : ""}
+          {booking.city ? `, ${booking.city}` : ""}
+        </p>
       </div>
 
       <dl className="mt-[16px] grid grid-cols-2 gap-[12px] rounded-[14px] border border-[#E2E8F0] bg-[#F8FAFC] p-[16px] text-[14px]">
@@ -133,3 +128,4 @@ export default function BookingDetailsModal({
     </Modal>
   );
 }
+
